@@ -41,8 +41,19 @@ pipeline {
     }
 
     post {
+        always {
+            publishHTML([
+                allowMissing: false,
+                alwaysLinkToLastBuild: true,
+                keepAll: true,
+                reportDir: "Reports\\Report_${env.BUILD_NUMBER}",
+                reportFiles: 'index.html',
+                reportName: 'JMeter Performance Report',
+                reportTitles: "Build #${env.BUILD_NUMBER} JMeter Dashboard"
+            ])
+        }
         success {
-            echo "Build #${env.BUILD_NUMBER} completed! Report saved at: ${env.REPORT_DIR}\\Report_${env.BUILD_NUMBER}"
+            echo "Build #${env.BUILD_NUMBER} completed! View 'JMeter Performance Report' in the left sidebar."
         }
         failure {
             echo "Pipeline failed! Check Console Output for details."
